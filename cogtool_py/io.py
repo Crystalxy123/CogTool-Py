@@ -33,8 +33,14 @@ def read_json(path: str | Path) -> Any:
 
 def load_project(path: str | Path) -> Project:
     from .generator import validate
-    project = Project.from_dict(read_json(path))
-    validate(project)
+    data = read_json(path)
+    try:
+        project = Project.from_dict(data)
+        validate(project)
+    except ModelError as exc:
+        # Parsed but invalid JSON must retain the input path, just like a
+        # syntax/IO error. No valid-input or calculation behavior changes.
+        raise ModelError(f"{path}: {exc}") from exc
     return project
 
 
