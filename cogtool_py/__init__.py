@@ -1,6 +1,6 @@
 """CogTool-Py research prototype. No original-program equivalence is claimed."""
 
-__version__ = "0.2.1rc1"
+__version__ = "0.2.1rc1+review1"
 ENGINE_VERSION = "0.2.0"
 UPSTREAM_COMMIT = "a91d91e8dcf95d762b6e08020029a36ea079bbba"
 UPSTREAM = {
