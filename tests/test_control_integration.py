@@ -72,7 +72,7 @@ def test_menu_production_ids_and_state_advances_follow_writer_templates(menu_res
 def test_real_vision_point_runs_to_queue_end_after_early_stop():
     result = predict(integration_scene("point")).to_dict()
     assert result["completion_status"] == "complete"
-    assert result["engine"]["version"] == "0.6.0"
+    assert result["engine"]["version"] == "0.6.1.dev0"
     assert result["termination_reason"] == "event_queue_exhausted_after_stop"
     assert completed_vision(result, "visual_attention_request")
     assert completed_vision(result, "visual_encoding_complete")
