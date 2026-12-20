@@ -46,7 +46,7 @@ def main(argv: list[str] | None = None) -> int:
             if args.json:
                 print(json.dumps(info, ensure_ascii=False, indent=2))
             else:
-                print(f"CogTool-Py {__version__}; klm_baseline {info['engines']['klm_baseline']['version']}; integrated_task 0.6.0")
+                print(f"CogTool-Py {__version__}; klm_baseline {info['engines']['klm_baseline']['version']}; integrated_task {info['engines']['cogtool_control_prefix_experimental']['integrated_task_version']}")
                 print("Saved engine/configuration is authoritative. No automatic fallback. Python runtime dependencies: none.")
                 print("Bounded 2014 mechanisms only; no general .cgt import or full ACT-R / human accuracy claim. Use info --json for scope.")
             return 0
