@@ -4,13 +4,49 @@ CogTool-Py 是可离线运行、可检查计算轨迹的研究软件候选包。
 
 **发行候选版 0.2.1rc1；默认串行基线 klm_baseline 0.2.0；显式集成范围 integrated_task 0.6.0。** 后者实现固定 CogTool 2014 源码的受限规则，没有声称完整 ACT-R、任意 CogTool 工程兼容或真人预测准确性。各版本、支持范围和运行政策分别显示，不自动更换输入保存的引擎。
 
+## Reproducing the paper
+
+The [baseline commit](https://github.com/Crystalxy123/CogTool-Py/tree/2ff7a7060ff7a7d796a06a0c107ef1a575fcaeb4) contains the Python package for 0.2.1rc1. To run a self-contained example with Python 3.11 or later in a fresh checkout, use the following commands.
+
+```sh
+git clone https://github.com/Crystalxy123/CogTool-Py.git
+cd CogTool-Py
+git checkout --detach 2ff7a7060ff7a7d796a06a0c107ef1a575fcaeb4
+python3 -m cogtool_py info --json
+python3 -m cogtool_py example --out first-example
+```
+
+### Reproduce the visual-attention example
+
+The [archived candidate](https://github.com/Crystalxy123/CogTool-Py/tree/5173721968c98e4119cabbd8577bf28f098e6bcf) is `0.2.1rc1+review1` (integrated engine `0.6.1.dev0`). The [paper-review1 branch](https://github.com/Crystalxy123/CogTool-Py/tree/paper-review1) also corrects the plain-text version banner. For the exact package used in the comparison, run the following commands from the fresh checkout above. Use `info --json` for version metadata in the archived build.
+
+```sh
+git checkout --detach 5173721968c98e4119cabbd8577bf28f098e6bcf
+python3 -m cogtool_py info --json
+python3 -m cogtool_py predict tests/fixtures/review_20260929/IR-C1.json --out outputs/IR-C1
+python3 -m cogtool_py predict tests/fixtures/review_20260929/IR-L1.json --out outputs/IR-L1
+```
+
+| Task | Baseline | Candidate |
+| --- | ---: | ---: |
+| IR-C1 | 6.261 s | 6.331 s |
+| IR-L1 | 5.465 s | 5.465 s |
+
+In `outputs/IR-C1/vision_events.csv`, look for the attention request at 6.261 s, the end of encoding at 6.289 s and the end of the eye movement at 6.331 s. One initialization event remains unmatched in the archived reference comparison. Agreement in total time does not establish full event equivalence or accuracy against human performance.
+
+### Supplementary material
+
+The manuscript uses two separate supplementary archives. Use `CogTool-Py_S3_Reproduction.zip` for the Save button comparison. To compare the baseline with the post hoc candidate (0.2.1rc1+review1), extract `CogTool-Py_S6_S7_Replay.zip` and run `python3 replay.py` in the directory containing that script. The supplementary archives are separate from the Git checkout.
+
+The Python replay covers the 48 wizard conditions and two diagnostic tasks. Rechecking the event comparisons requires four separate reference logs. The historical 36-input regression set, third-party projects, `LOCAL_ONLY/` and built packages in `dist/` are outside the public baseline checkout. Test counts in the paper refer to the documented historical environment.
+
 ## 从 GitHub 源码开始
 
 本仓库保存 Python 计算引擎、英文 Mac 界面、构建脚本、自建示例、测试和许可证。安装包由源码构建后生成；`dist/`、本地研究结果、论文和外部参考材料不随 Git 上传。下面的历史交付说明提到的本地文件需自行构建或另行取得。
 
 ```sh
-git clone https://github.com/Crystalxy123/CogTool.git
-cd CogTool
+git clone https://github.com/Crystalxy123/CogTool-Py.git
+cd CogTool-Py
 python3.11 -m venv .venv
 .venv/bin/python -m pip install -r requirements-dev.txt
 .venv/bin/python -m pip install --no-build-isolation --no-deps -e .
@@ -69,6 +105,6 @@ PR-CF-K 明确采用 reference_2014 的600秒模拟上限；旧案例和旧10秒
 - [支持范围](docs/SUPPORTED_FEATURES.md)：明确区分实现、独立检查与未支持功能。
 - [验证说明](docs/VALIDATION.md)：任务族、开发角色、比较范围与证据局限。
 - [限制](docs/LIMITATIONS.md)：集成范围的UP/其他功能键与组合键、层级菜单、双击、完整视觉搜索及活动注意力换页重编码尚未支持；DOWN仅指已验证的固定映射。
-- [变更记录](CHANGELOG.md)、[许可证](LICENSE)、[来源与第三方声明](NOTICE.md)。代码沿用 LGPL-2.1-or-later；没有改称MIT或公开发布。
+- [变更记录](CHANGELOG.md)、[许可证](LICENSE)、[来源与第三方声明](NOTICE.md)。代码沿用 LGPL-2.1-or-later。
 
 本候选包没有复杂GUI、通用Vim实现、原版完整GUI等价或人体预测精度结论。安装隔离验收不称为第三方复现或跨系统验证。本轮统计与真实日志在独立交付报告中，历史706项测试不是本轮预设答案。
