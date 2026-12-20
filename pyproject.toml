@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cogtool-py"
-version = "0.2.1rc1"
+version = "0.2.1rc1+review1"
 description = "Offline research software with a serial baseline and bounded CogTool 2014 mechanisms"
 requires-python = ">=3.11"
 license = {file = "LICENSE"}
