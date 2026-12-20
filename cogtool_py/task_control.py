@@ -453,6 +453,54 @@ class IntegratedController(PrefixController):
         if self.config.auto_stuffing:
             self.stuff()
 
+    def refresh_retained_attention(self, display_event):
+        """Bounded post-response redisplay, not general dynamic re-encoding.
+
+        Fixed source: cogtool-actr.lisp system-wait-finished 1073--1081
+        calls proc-display; vision.lisp visicon-update 829--835 calls
+        EMMA update-attended-loc 343--366. The latter issues a new attention
+        shift for a retained visicon entry when it is not a live chunk.
+        This projection supports only an unchanged, still-present static
+        location after a wait; missing/replaced targets stay unsupported.
+        It reuses the ordinary EMMA lifecycle/parameters and shared clock.
+        """
+        vision = self.vision
+        # Upstream update-attended-loc returns while moving or executing.
+        if vision.state["moving_attention"] is not None or vision.state["visual_execution"] == "busy":
+            return
+        target = vision.state["attended_target"]
+        if target is None:
+            return
+        old = vision.state["visual_object"]
+        current = self.locations.get(target)
+        same = (isinstance(old, dict) and current is not None and
+                all(old.get(key) == current.get(key) for key in ("frame", "target", "value", "x", "y", "kind")))
+        if not same:
+            self.unsupported("post-wait retained visual target changed or disappeared; dynamic replacement remains outside scope")
+            return
+        if vision.visual_state != "free" or vision.has_pending_events:
+            self.unsupported("post-wait redisplay requires attention/preparation replacement outside the static subset")
+            return
+        bound = deepcopy(old)
+        # Resolve attribution before the callback; do not synthesize a task
+        # demonstration or an extra KLM operator for this display event.
+        prior = next((q for q in reversed(vision.requests)
+                      if q["location"]["target"] == target), None)
+        step = self.vision_context.get(prior["request_id"]) if prior else None
+        record = self.record("display_attention_refresh",
+            details={"bound_location": bound, "trigger": "system_wait_complete",
+                     "display_event_id": display_event["event_id"],
+                     "scope": "retained_static_target_same_scene"}, source_key="look")
+        def request():
+            q = vision.request(bound, (record["event_id"],))
+            if step is not None:
+                self.vision_context[q["request_id"]] = step
+            if vision.unsupported_reason:
+                self.unsupported(vision.unsupported_reason)
+        # The upstream call is an explicit zero-delay module event, not a
+        # fixed increment to task time. No implicit production buffer clear.
+        self.clock.schedule(0, request, priority=0)
+
     def start_pending_wait(self):
         # cogtool-actr.lisp1052-1081: triggered after device transition, FIFO;
         # hide the frame flag without a new proc-display at wait start.
@@ -470,8 +518,9 @@ class IntegratedController(PrefixController):
                 self.start_pending_wait()
             else:
                 self.state["frame_visible"]=True
-                self.record("proc_display",details={"locations":list(self.locations.values()),
+                display_event = self.record("proc_display",details={"locations":list(self.locations.values()),
                             "reason":"system_wait_complete"},source_key="initialization")
+                self.refresh_retained_attention(display_event)
                 if self.config.auto_stuffing:
                     self.stuff()
             self.check_later()
