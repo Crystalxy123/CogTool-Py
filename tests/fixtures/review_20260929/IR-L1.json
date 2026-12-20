@@ -1,0 +1,331 @@
+{
+  "schema_version": 2,
+  "id": "IR-L1",
+  "name": "IR-L1 synthetic mechanism",
+  "engine": "cogtool_control_prefix_experimental",
+  "control": {
+    "profile": "source_2014_defaults",
+    "provenance": "Pinned 2014 normal source initialization; actual shared VisionModule events, no prescribed completion updates",
+    "visual_location": null,
+    "location_requested": false,
+    "visual_content": null,
+    "visual_preparation": "free",
+    "visual_processor": "free",
+    "visual_execution": "free",
+    "frame_visible": true,
+    "auto_stuffing": true,
+    "visible_targets": null,
+    "auxiliary_locations": [],
+    "updates": [],
+    "max_events": 1000,
+    "max_time_s": 10.0,
+    "execution_scope": "integrated_task"
+  },
+  "parameters": {
+    "motor_peck_fitts_coefficient_s": {
+      "value": 0.075,
+      "unit": "s",
+      "source": "https://github.com/cogtool/cogtool@a91d91e8dcf95d762b6e08020029a36ea079bbba:java/edu/cmu/cs/hcii/cogtool/resources/cogtool-actr.lisp::peck-fitts-coeff:575-579",
+      "kind": "upstream_component",
+      "scope": "unshifted virtual-keyboard peck-recoil movement; no serial key_s/homing_s block",
+      "overridable": true,
+      "default_version": "cogtool-a91d91e-keyboard-v1"
+    },
+    "motor_feature_prep_s": {
+      "value": 0.001,
+      "unit": "s",
+      "source": "https://github.com/cogtool/cogtool@a91d91e8dcf95d762b6e08020029a36ea079bbba:java/edu/cmu/cs/hcii/cogtool/resources/cogtool-actr.lisp::motor-feature-prep-time:569-574",
+      "kind": "upstream_component",
+      "scope": "per changed movement feature",
+      "overridable": true,
+      "default_version": "cogtool-a91d91e-motor-v1"
+    },
+    "motor_burst_s": {
+      "value": 0.05,
+      "unit": "s",
+      "source": "https://github.com/cogtool/cogtool@a91d91e8dcf95d762b6e08020029a36ea079bbba:java/edu/cmu/cs/hcii/cogtool/resources/cogtool-actr.lisp::motor-burst-time:560-564",
+      "kind": "upstream_component",
+      "scope": "motor execution release",
+      "overridable": true,
+      "default_version": "cogtool-a91d91e-motor-v1"
+    },
+    "motor_key_closure_s": {
+      "value": 0.01,
+      "unit": "s",
+      "source": "https://github.com/cogtool/cogtool@a91d91e8dcf95d762b6e08020029a36ea079bbba:lisp/actr6/framework/device-interface.lisp:key-closure-time:227",
+      "kind": "upstream_component",
+      "scope": "punch output after initiation",
+      "overridable": true,
+      "default_version": "cogtool-a91d91e-motor-v1"
+    },
+    "visual_encoding_factor_s": {
+      "value": 0.006,
+      "unit": "s",
+      "source": "https://github.com/cogtool/cogtool@a91d91e8dcf95d762b6e08020029a36ea079bbba:java/edu/cmu/cs/hcii/cogtool/resources/cogtool-actr.lisp:default-global-parameters:1118-1125",
+      "kind": "upstream_component",
+      "scope": "EMMA encoding factor",
+      "overridable": true,
+      "default_version": "cogtool-a91d91e-vision-v1"
+    },
+    "visual_encoding_exponent_per_deg": {
+      "value": 0.4,
+      "unit": "1/deg",
+      "source": "https://github.com/cogtool/cogtool@a91d91e8dcf95d762b6e08020029a36ea079bbba:java/edu/cmu/cs/hcii/cogtool/resources/cogtool-actr.lisp:default-global-parameters:1118-1125",
+      "kind": "upstream_component",
+      "scope": "EMMA eccentricity exponent",
+      "overridable": true,
+      "default_version": "cogtool-a91d91e-vision-v1"
+    },
+    "visual_object_frequency": {
+      "value": 0.01,
+      "unit": "probability",
+      "source": "https://github.com/cogtool/cogtool@a91d91e8dcf95d762b6e08020029a36ea079bbba:java/edu/cmu/cs/hcii/cogtool/resources/emma.lisp:object-frequency:525-536;vis-obj-freq:895-899",
+      "kind": "upstream_default",
+      "scope": "string-valued object without registered frequency; restricted to 0 < f <= 1",
+      "overridable": true,
+      "default_version": "cogtool-a91d91e-vision-v1"
+    },
+    "eye_feature_prep_s": {
+      "value": 0.05,
+      "unit": "s",
+      "source": "https://github.com/cogtool/cogtool@a91d91e8dcf95d762b6e08020029a36ea079bbba:lisp/actr6/support/general-pm.lisp:pm-module:222-225;compute-prep-time:650-655",
+      "kind": "upstream_component",
+      "scope": "vision feature preparation; motor override does not change vision",
+      "overridable": true,
+      "default_version": "cogtool-a91d91e-vision-v1"
+    },
+    "eye_initiation_s": {
+      "value": 0.05,
+      "unit": "s",
+      "source": "https://github.com/cogtool/cogtool@a91d91e8dcf95d762b6e08020029a36ea079bbba:lisp/actr6/support/general-pm.lisp:pm-module:224-225",
+      "kind": "upstream_component",
+      "scope": "EMMA saccade initiation component",
+      "overridable": true,
+      "default_version": "cogtool-a91d91e-vision-v1"
+    },
+    "eye_saccade_rate_s_per_deg": {
+      "value": 0.002,
+      "unit": "s/deg",
+      "source": "https://github.com/cogtool/cogtool@a91d91e8dcf95d762b6e08020029a36ea079bbba:java/edu/cmu/cs/hcii/cogtool/resources/emma.lisp:compute-exec-time:203-206;EYE-SACCADE-RATE:885-889",
+      "kind": "upstream_component",
+      "scope": "EMMA angular saccade execution rate",
+      "overridable": true,
+      "default_version": "cogtool-a91d91e-vision-v1"
+    },
+    "eye_saccade_base_s": {
+      "value": 0.02,
+      "unit": "s",
+      "source": "https://github.com/cogtool/cogtool@a91d91e8dcf95d762b6e08020029a36ea079bbba:java/edu/cmu/cs/hcii/cogtool/resources/emma.lisp:compute-exec-time:203-206;SACCADE-BASE-TIME:890-894",
+      "kind": "upstream_component",
+      "scope": "EMMA saccade execution intercept",
+      "overridable": true,
+      "default_version": "cogtool-a91d91e-vision-v1"
+    },
+    "production_action_s": {
+      "value": 0.05,
+      "unit": "s",
+      "source": "https://github.com/cogtool/cogtool@a91d91e8dcf95d762b6e08020029a36ea079bbba:lisp/actr6/core-modules/procedural.lisp::dat:1968-1969;production-selected:1875-1887; https://github.com/cogtool/cogtool@a91d91e8dcf95d762b6e08020029a36ea079bbba:java/edu/cmu/cs/hcii/cogtool/model/ACTRPredictionAlgo.java:generated DAT from CogToolPref.ACTR_DAT:464-473; https://github.com/cogtool/cogtool@a91d91e8dcf95d762b6e08020029a36ea079bbba:java/edu/cmu/cs/hcii/cogtool/CogToolPref.java:ACTR_DAT default 50 ms:132",
+      "kind": "upstream_component",
+      "scope": "default production :at cached from :dat; explicit SET-START-FRAME :at=0 overrides",
+      "overridable": true,
+      "default_version": "cogtool-a91d91e-control-v1"
+    },
+    "think_s": {
+      "value": 1.2,
+      "unit": "s",
+      "source": "https://github.com/cogtool/cogtool@a91d91e8dcf95d762b6e08020029a36ea079bbba:java/edu/cmu/cs/hcii/cogtool/model/ThinkScriptStep.java:DEFAULT_KLM_THINK_DURATION:117",
+      "kind": "upstream_default",
+      "scope": "explicit and generated Think; full block",
+      "overridable": true,
+      "default_version": "cogtool-py-defaults-v1"
+    },
+    "fitts_coefficient_s": {
+      "value": 0.1,
+      "unit": "s",
+      "source": "https://github.com/cogtool/cogtool@a91d91e8dcf95d762b6e08020029a36ea079bbba:lisp/actr6/framework/device-interface.lisp:mouse-fitts-coeff:232",
+      "kind": "upstream_component",
+      "scope": "cursor movement component only",
+      "overridable": true,
+      "default_version": "cogtool-py-defaults-v1"
+    },
+    "fitts_min_s": {
+      "value": 0.1,
+      "unit": "s",
+      "source": "https://github.com/cogtool/cogtool@a91d91e8dcf95d762b6e08020029a36ea079bbba:java/edu/cmu/cs/hcii/cogtool/resources/cogtool-actr.lisp::min-fitts-time:554-558",
+      "kind": "upstream_component",
+      "scope": "minimum aimed movement component",
+      "overridable": true,
+      "default_version": "cogtool-py-defaults-v1"
+    },
+    "motor_initiation_s": {
+      "value": 0.05,
+      "unit": "s",
+      "source": "https://github.com/cogtool/cogtool@a91d91e8dcf95d762b6e08020029a36ea079bbba:java/edu/cmu/cs/hcii/cogtool/resources/cogtool-actr.lisp::motor-initiation-time:564-568",
+      "kind": "upstream_component",
+      "scope": "motor subset: initiation of cursor and punch; klm_baseline: point initiation only",
+      "overridable": true,
+      "default_version": "cogtool-py-defaults-v1"
+    },
+    "pixels_per_inch": {
+      "value": 72.0,
+      "unit": "px/in",
+      "source": "https://github.com/cogtool/cogtool@a91d91e8dcf95d762b6e08020029a36ea079bbba:lisp/actr6/framework/device-interface.lisp:pixels-per-inch:154-155,222-224",
+      "kind": "upstream_default",
+      "scope": "model coordinates, not monitor auto-detection",
+      "overridable": true,
+      "default_version": "cogtool-py-defaults-v1"
+    },
+    "viewing_distance_in": {
+      "value": 15.0,
+      "unit": "in",
+      "source": "https://github.com/cogtool/cogtool@a91d91e8dcf95d762b6e08020029a36ea079bbba:lisp/actr6/framework/device-interface.lisp:viewing-distance:225",
+      "kind": "upstream_default",
+      "scope": "pixel-to-angle conversion",
+      "overridable": true,
+      "default_version": "cogtool-py-defaults-v1"
+    },
+    "click_s": {
+      "value": 0.2,
+      "unit": "s",
+      "source": "Example modeling assumption for software verification only; not a CogTool default or human-study estimate",
+      "kind": "modeler_supplied",
+      "scope": "serial baseline whole-operation duration; not an ACT-R default",
+      "overridable": true,
+      "default_version": "modeler-supplied-v1"
+    },
+    "key_s": {
+      "value": 0.2,
+      "unit": "s",
+      "source": "Example modeling assumption for software verification only; not a CogTool default or human-study estimate",
+      "kind": "modeler_supplied",
+      "scope": "serial baseline whole-operation duration; not an ACT-R default",
+      "overridable": true,
+      "default_version": "modeler-supplied-v1"
+    },
+    "homing_s": {
+      "value": 0.4,
+      "unit": "s",
+      "source": "Example modeling assumption for software verification only; not a CogTool default or human-study estimate",
+      "kind": "modeler_supplied",
+      "scope": "serial baseline whole-operation duration; not an ACT-R default",
+      "overridable": true,
+      "default_version": "modeler-supplied-v1"
+    }
+  },
+  "design": {
+    "id": "synthetic-design",
+    "name": "Independent IR-L1",
+    "coordinate_unit": "px",
+    "frames": [
+      {
+        "id": "A",
+        "name": "A",
+        "widgets": [
+          {
+            "id": "A:field",
+            "name": "Code field",
+            "label": "Code",
+            "kind": "text",
+            "x": 120.0,
+            "y": 150.0,
+            "width": 140.0,
+            "height": 24.0,
+            "parent": null
+          }
+        ],
+        "devices": [
+          {
+            "id": "A:keyboard",
+            "name": "Keyboard",
+            "kind": "keyboard"
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "name": "B",
+        "widgets": [
+          {
+            "id": "B:save",
+            "name": "Save",
+            "label": "Save",
+            "kind": "button",
+            "x": 300.0,
+            "y": 320.0,
+            "width": 84.0,
+            "height": 30.0,
+            "parent": null
+          }
+        ]
+      }
+    ],
+    "transitions": [
+      {
+        "id": "t1",
+        "from_frame": "A",
+        "to_frame": "B",
+        "delay_s": 0.0,
+        "delay_label": "synthetic response",
+        "source_type": "input_device",
+        "source_id": "A:keyboard",
+        "keys": [
+          "r",
+          "u",
+          "n",
+          "7"
+        ],
+        "is_command": false,
+        "modifiers": 0
+      },
+      {
+        "id": "t2",
+        "from_frame": "B",
+        "to_frame": "B",
+        "delay_s": 0.5,
+        "delay_label": "synthetic response",
+        "target": "B:save"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "IR-L1",
+      "name": "IR-L1",
+      "demonstration": {
+        "initial": {
+          "frame": "A",
+          "mouse": [
+            0.0,
+            0.0
+          ],
+          "mouse_hand": "right",
+          "hand": "keyboard",
+          "focus": null
+        },
+        "steps": [
+          {
+            "op": "look_at",
+            "target": "A:field"
+          },
+          {
+            "op": "keys",
+            "device": "keyboard",
+            "transition": "t1",
+            "device_id": "A:keyboard",
+            "keys": [
+              "r",
+              "u",
+              "n",
+              "7"
+            ]
+          },
+          {
+            "op": "click",
+            "target": "B:save",
+            "transition": "t2"
+          }
+        ]
+      }
+    }
+  ]
+}
