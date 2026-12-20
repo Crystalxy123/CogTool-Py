@@ -260,7 +260,7 @@ def compare(input_path, python_result, reference_trace, plan_path, out, referenc
         elif module=='COGTOOL' and upper=='END-SYSTEM-WAIT':
             add_ref(event,'wait.visible',current_frame)
         elif module=='VISION':
-            if upper.startswith('MOVE-ATTENTION '):
+            if upper.startswith(('MOVE-ATTENTION ', 'MOVE-ATTENTION-ATTENDED-LOC ')):
                 vision_target=target_in(msg)
                 if vision_target is not None:
                     add_ref(event,'vision.request',vision_target)
