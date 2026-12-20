@@ -53,7 +53,7 @@ def test_version_domains_are_separate_and_match_real_calculation():
     info = software_info()
     assert info['package_version'] != info['engines']['klm_baseline']['version']
     actual = predict(integrated()).data
-    assert actual['engine']['version'] == info['engines'][CONTROL_ENGINE]['integrated_task_version'] == '0.6.0'
+    assert actual['engine']['version'] == info['engines'][CONTROL_ENGINE]['integrated_task_version'] == '0.6.1.dev0'
     assert actual['distribution_identity']['scope'] == 'integrated_task'
     assert actual['distribution_identity']['run_policy'] == 'legacy_bounded'
     assert actual['distribution_identity']['default_parameter_versions']
