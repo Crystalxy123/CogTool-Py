@@ -415,7 +415,7 @@ def predict_control_prefix(project, task, script, started):
         controller = IntegratedController(project, task, script)
     else:
         controller = PrefixController(project, task, script)
-    version = "0.6.0" if integrated else VERSION
+    version = "0.6.1.dev0" if integrated else VERSION
     status = controller.run()
     model_hash, implementation = input_hash(project), implementation_fingerprint()
     fingerprint = hashlib.sha256(json.dumps({"input_sha256": model_hash, "implementation_sha256": implementation["sha256"],
